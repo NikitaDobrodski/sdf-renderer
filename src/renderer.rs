@@ -39,7 +39,7 @@ struct Camera {
 impl Camera {
     fn new() -> Self {
         Self {
-            pos:   Vec3::new(0.0, 1.5, 5.0),
+            pos: Vec3::new(0.0, 4.0, 18.0),
             yaw:   std::f32::consts::PI, // смотрим в -Z
             pitch: -0.2,
         }
@@ -60,7 +60,7 @@ impl Camera {
     fn update(&mut self, input: &mut InputState, dt: f32) {
         // Мышь — поворот
         let sensitivity = 0.002;
-        self.yaw   += input.mouse_dx * sensitivity;
+        self.yaw   -= input.mouse_dx * sensitivity;
         self.pitch  -= input.mouse_dy * sensitivity;
         self.pitch   = self.pitch.clamp(-1.4, 1.4);
         input.mouse_dx = 0.0;
