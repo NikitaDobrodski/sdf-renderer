@@ -1,0 +1,11 @@
+[package]
+name = "sdf-renderer"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+winit = "=0.28.7"
+wgpu = "=0.15.1"
+pollster = "=0.3.0"
+bytemuck = { version = "=1.14.0", features = ["derive"] }
+glam = "=0.25.0"
